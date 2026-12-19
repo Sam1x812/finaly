@@ -1,0 +1,89 @@
+===== ip a show enp0s3 =====
+2: enp0s3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 08:00:27:4b:61:ae brd ff:ff:ff:ff:ff:ff
+    inet 10.0.10.100/24 metric 100 brd 10.0.10.255 scope global dynamic enp0s3
+       valid_lft 505sec preferred_lft 505sec
+    inet6 fe80::a00:27ff:fe4b:61ae/64 scope link 
+       valid_lft forever preferred_lft forever
+===== ip r =====
+default via 10.0.3.2 dev enp0s8 proto dhcp src 10.0.3.15 metric 100 
+default via 10.0.10.1 dev enp0s3 proto dhcp src 10.0.10.100 metric 100 
+10.0.3.0/24 dev enp0s8 proto kernel scope link src 10.0.3.15 metric 100 
+10.0.3.2 dev enp0s8 proto dhcp scope link src 10.0.3.15 metric 100 
+10.0.10.0/24 dev enp0s3 proto kernel scope link src 10.0.10.100 metric 100 
+10.0.10.1 dev enp0s3 proto dhcp scope link src 10.0.10.100 metric 100 
+192.168.0.1 via 10.0.3.2 dev enp0s8 proto dhcp src 10.0.3.15 metric 100 
+===== cat /var/lib/dhcp/dhclient.leases =====
+lease {
+  interface "enp0s3";
+  fixed-address 10.0.10.101;
+  option subnet-mask 255.255.255.0;
+  option routers 10.0.10.1;
+  option dhcp-lease-time 600;
+  option dhcp-message-type 5;
+  option domain-name-servers 10.0.10.1;
+  option dhcp-server-identifier 10.0.10.1;
+  renew 4 2026/12/17 18:40:54;
+  rebind 4 2026/12/17 18:44:53;
+  expire 4 2026/12/17 18:46:08;
+}
+lease {
+  interface "enp0s3";
+  fixed-address 10.0.10.101;
+  option subnet-mask 255.255.255.0;
+  option routers 10.0.10.1;
+  option dhcp-lease-time 600;
+  option dhcp-message-type 5;
+  option domain-name-servers 10.0.10.1;
+  option dhcp-server-identifier 10.0.10.1;
+  renew 4 2026/12/17 18:45:31;
+  rebind 4 2026/12/17 18:49:40;
+  expire 4 2026/12/17 18:50:55;
+}
+lease {
+  interface "enp0s3";
+  fixed-address 10.0.10.101;
+  option subnet-mask 255.255.255.0;
+  option routers 10.0.10.1;
+  option dhcp-lease-time 600;
+  option dhcp-message-type 5;
+  option domain-name-servers 10.0.10.1;
+  option dhcp-server-identifier 10.0.10.1;
+  renew 4 2026/12/17 18:49:25;
+  rebind 4 2026/12/17 18:54:16;
+  expire 4 2026/12/17 18:55:31;
+}
+===== dhclient -v enp0s3 =====
+
+Listening on LPF/enp0s3/08:00:27:4b:61:ae
+Sending on   LPF/enp0s3/08:00:27:4b:61:ae
+Sending on   Socket/fallback
+xid: warning: no netdev with useable HWADDR found for seed's uniqueness enforcement
+xid: rand init seed (0x6b5815af) built using gethostid
+DHCPDISCOVER on enp0s3 to 255.255.255.255 port 67 interval 3 (xid=0xe3239c60)
+DHCPOFFER of 10.0.10.101 from 10.0.10.1
+DHCPREQUEST for 10.0.10.101 on enp0s3 to 255.255.255.255 port 67 (xid=0x609c23e3)
+DHCPACK of 10.0.10.101 from 10.0.10.1 (xid=0xe3239c60)
+Setting LLMNR support level "yes" for "2", but the global support level is "no".
+bound to 10.0.10.101 -- renewal in 289 seconds.
+===== ping -c 3 10.0.10.1 =====
+PING 10.0.10.1 (10.0.10.1) 56(84) bytes of data.
+64 bytes from 10.0.10.1: icmp_seq=1 ttl=64 time=1.08 ms
+64 bytes from 10.0.10.1: icmp_seq=2 ttl=64 time=0.984 ms
+64 bytes from 10.0.10.1: icmp_seq=3 ttl=64 time=0.883 ms
+
+--- 10.0.10.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 0.883/0.983/1.082/0.081 ms
+===== ping -c 3 10.0.20.10 =====
+PING 10.0.20.10 (10.0.20.10) 56(84) bytes of data.
+64 bytes from 10.0.20.10: icmp_seq=1 ttl=63 time=1.43 ms
+64 bytes from 10.0.20.10: icmp_seq=2 ttl=63 time=1.18 ms
+64 bytes from 10.0.20.10: icmp_seq=3 ttl=63 time=1.91 ms
+
+--- 10.0.20.10 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 1.180/1.505/1.908/0.302 ms
+
+STDERR:
+bash: line 1: 1234: command not found

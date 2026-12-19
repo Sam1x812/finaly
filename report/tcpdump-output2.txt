@@ -1,0 +1,14 @@
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s3, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+23:35:57.274519 IP 10.0.10.101.68 > 10.0.10.1.67: BOOTP/DHCP, Request from 08:00:27:4b:61:ae, length 300
+23:35:57.392120 IP 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:4b:61:ae, length 300
+23:35:57.392348 IP 10.0.10.1.67 > 10.0.10.101.68: BOOTP/DHCP, Reply, length 300
+23:35:57.393307 IP 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:4b:61:ae, length 300
+23:35:57.397631 IP 10.0.10.1.67 > 10.0.10.101.68: BOOTP/DHCP, Reply, length 300
+
+5 packets captured
+5 packets received by filter
+0 packets dropped by kernel
+
+STDERR:
+bash: line 1: 1234: command not found

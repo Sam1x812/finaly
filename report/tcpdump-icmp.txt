@@ -1,0 +1,14 @@
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s8, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+23:36:22.704145 IP 10.0.20.10 > 10.0.10.101: ICMP echo request, id 1326, seq 1, length 64
+23:36:22.705172 IP 10.0.10.101 > 10.0.20.10: ICMP echo reply, id 1326, seq 1, length 64
+23:36:23.704666 IP 10.0.20.10 > 10.0.10.101: ICMP echo request, id 1326, seq 2, length 64
+23:36:23.705391 IP 10.0.10.101 > 10.0.20.10: ICMP echo reply, id 1326, seq 2, length 64
+23:36:24.706175 IP 10.0.20.10 > 10.0.10.101: ICMP echo request, id 1326, seq 3, length 64
+23:36:24.706681 IP 10.0.10.101 > 10.0.20.10: ICMP echo reply, id 1326, seq 3, length 64
+6 packets captured
+6 packets received by filter
+0 packets dropped by kernel
+
+STDERR:
+bash: line 1: 1234: command not found

@@ -1,0 +1,35 @@
+===== ip a show enp0s3 =====
+2: enp0s3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 08:00:27:11:c5:de brd ff:ff:ff:ff:ff:ff
+    inet 10.0.20.10/24 brd 10.0.20.255 scope global enp0s3
+       valid_lft forever preferred_lft forever
+    inet6 fe80::a00:27ff:fe11:c5de/64 scope link 
+       valid_lft forever preferred_lft forever
+===== ip r =====
+default via 10.0.20.1 dev enp0s3 proto static 
+default via 10.0.3.2 dev enp0s8 proto dhcp src 10.0.3.15 metric 100 
+10.0.3.0/24 dev enp0s8 proto kernel scope link src 10.0.3.15 metric 100 
+10.0.3.2 dev enp0s8 proto dhcp scope link src 10.0.3.15 metric 100 
+10.0.20.0/24 dev enp0s3 proto kernel scope link src 10.0.20.10 
+192.168.0.1 via 10.0.3.2 dev enp0s8 proto dhcp src 10.0.3.15 metric 100 
+===== ping -c 3 10.0.20.1 =====
+PING 10.0.20.1 (10.0.20.1) 56(84) bytes of data.
+64 bytes from 10.0.20.1: icmp_seq=1 ttl=64 time=0.552 ms
+64 bytes from 10.0.20.1: icmp_seq=2 ttl=64 time=2.50 ms
+64 bytes from 10.0.20.1: icmp_seq=3 ttl=64 time=0.547 ms
+
+--- 10.0.20.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2009ms
+rtt min/avg/max/mdev = 0.547/1.199/2.500/0.919 ms
+===== ping -c 3 10.0.10.101 =====
+PING 10.0.10.101 (10.0.10.101) 56(84) bytes of data.
+64 bytes from 10.0.10.101: icmp_seq=1 ttl=63 time=2067 ms
+64 bytes from 10.0.10.101: icmp_seq=2 ttl=63 time=1026 ms
+64 bytes from 10.0.10.101: icmp_seq=3 ttl=63 time=3.65 ms
+
+--- 10.0.10.101 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2065ms
+rtt min/avg/max/mdev = 3.646/1032.443/2067.422/842.544 ms, pipe 3
+
+STDERR:
+bash: line 1: 1234: command not found

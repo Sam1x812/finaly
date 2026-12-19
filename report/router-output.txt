@@ -1,0 +1,119 @@
+===== ip a =====
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute 
+       valid_lft forever preferred_lft forever
+2: enp0s3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 08:00:27:29:3c:77 brd ff:ff:ff:ff:ff:ff
+    inet 10.0.10.1/24 brd 10.0.10.255 scope global enp0s3
+       valid_lft forever preferred_lft forever
+    inet6 fe80::a00:27ff:fe29:3c77/64 scope link 
+       valid_lft forever preferred_lft forever
+3: enp0s8: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 08:00:27:d4:07:01 brd ff:ff:ff:ff:ff:ff
+    inet 10.0.20.1/24 brd 10.0.20.255 scope global enp0s8
+       valid_lft forever preferred_lft forever
+    inet6 fe80::a00:27ff:fed4:701/64 scope link 
+       valid_lft forever preferred_lft forever
+4: enp0s9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 08:00:27:2f:38:8d brd ff:ff:ff:ff:ff:ff
+    inet 10.0.4.15/24 metric 100 brd 10.0.4.255 scope global dynamic enp0s9
+       valid_lft 86294sec preferred_lft 86294sec
+    inet6 fd17:625c:f037:4:a00:27ff:fe2f:388d/64 scope global dynamic mngtmpaddr noprefixroute 
+       valid_lft 86296sec preferred_lft 14296sec
+    inet6 fe80::a00:27ff:fe2f:388d/64 scope link 
+       valid_lft forever preferred_lft forever
+===== ip r =====
+default via 10.0.4.2 dev enp0s9 proto dhcp src 10.0.4.15 metric 100 
+10.0.4.0/24 dev enp0s9 proto kernel scope link src 10.0.4.15 metric 100 
+10.0.4.2 dev enp0s9 proto dhcp scope link src 10.0.4.15 metric 100 
+10.0.10.0/24 dev enp0s3 proto kernel scope link src 10.0.10.1 
+10.0.20.0/24 dev enp0s8 proto kernel scope link src 10.0.20.1 
+192.168.0.1 via 10.0.4.2 dev enp0s9 proto dhcp src 10.0.4.15 metric 100 
+===== sysctl net.ipv4.ip_forward =====
+net.ipv4.ip_forward = 1
+===== cat /etc/dhcp/dhcpd.conf =====
+default-lease-time 600;
+max-lease-time 7200;
+authoritative;
+subnet 10.0.10.0 netmask 255.255.255.0 {
+  range 10.0.10.100 10.0.10.150;
+  option routers 10.0.10.1;
+  option subnet-mask 255.255.255.0;
+  option domain-name-servers 10.0.10.1;
+}
+===== systemctl status isc-dhcp-server --no-pager =====
+● isc-dhcp-server.service - ISC DHCP IPv4 server
+     Loaded: loaded (/usr/lib/systemd/system/isc-dhcp-server.service; enabled; preset: enabled)
+     Active: active (running) since Sat 2026-12-19 23:33:16 UTC; 1min 51s ago
+       Docs: man:dhcpd(8)
+   Main PID: 767 (dhcpd)
+      Tasks: 1 (limit: 1050)
+     Memory: 4.8M (peak: 5.0M)
+        CPU: 42ms
+     CGroup: /system.slice/isc-dhcp-server.service
+             └─767 dhcpd -user dhcpd -group dhcpd -f -4 -pf /run/dhcp-server/dhcpd.pid -cf /etc/dhcp/dhcpd.conf enp0s3
+
+Dec 19 23:33:20 router sh[767]: Listening on LPF/enp0s3/08:00:27:29:3c:77/10.0.10.0/24
+Dec 19 23:33:20 router sh[767]: Sending on   LPF/enp0s3/08:00:27:29:3c:77/10.0.10.0/24
+Dec 19 23:33:20 router sh[767]: Sending on   Socket/fallback/fallback-net
+Dec 19 23:33:20 router dhcpd[767]: Sending on   LPF/enp0s3/08:00:27:29:3c:77/10.0.10.0/24
+Dec 19 23:33:20 router dhcpd[767]: Sending on   Socket/fallback/fallback-net
+Dec 19 23:33:20 router dhcpd[767]: Server starting service.
+Dec 19 23:33:23 router dhcpd[767]: DHCPDISCOVER from 08:00:27:4b:61:ae via enp0s3
+Dec 19 23:33:24 router dhcpd[767]: DHCPOFFER on 10.0.10.100 to 08:00:27:4b:61:ae (client-dhcp) via enp0s3
+Dec 19 23:33:24 router dhcpd[767]: DHCPREQUEST for 10.0.10.100 (10.0.10.1) from 08:00:27:4b:61:ae (client-dhcp) via enp0s3
+Dec 19 23:33:24 router dhcpd[767]: DHCPACK on 10.0.10.100 to 08:00:27:4b:61:ae (client-dhcp) via enp0s3
+===== ss -lunp =====
+State  Recv-Q Send-Q    Local Address:Port Peer Address:PortProcess                                   
+UNCONN 0      0            127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=581,fd=16))
+UNCONN 0      0         127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=581,fd=14))
+UNCONN 0      0               0.0.0.0:67        0.0.0.0:*    users:(("dhcpd",pid=767,fd=7))           
+UNCONN 0      0      10.0.4.15%enp0s9:68        0.0.0.0:*    users:(("systemd-network",pid=708,fd=24))
+===== dhcp-lease-list =====
+Reading leases from /var/lib/dhcp/dhcpd.leases
+Processing: 33% completeMAC                IP              hostname       valid until         manufacturer        
+===============================================================================================
+08:00:27:4b:61:ae  10.0.10.100     client-dhcp    2026-12-19 23:43:24 -NA-                
+===== cat /var/lib/dhcp/dhcpd.leases =====
+# The format of this file is documented in the dhcpd.leases(5) manual page.
+# This lease file was written by isc-dhcp-4.4.3-P1
+
+# authoring-byte-order entry is generated, DO NOT DELETE
+authoring-byte-order little-endian;
+
+lease 10.0.10.100 {
+  starts 4 2026/12/17 18:44:39;
+  ends 4 2026/12/17 18:54:39;
+  tstp 4 2026/12/17 18:54:39;
+  cltt 4 2026/12/17 18:44:39;
+  binding state free;
+  hardware ethernet 08:00:27:4b:61:ae;
+  uid "\377\3424?>\000\002\000\000\253\021\244\3418\007\310B\023\015";
+}
+lease 10.0.10.101 {
+  starts 4 2026/12/17 18:45:31;
+  ends 4 2026/12/17 18:55:31;
+  tstp 4 2026/12/17 18:55:31;
+  cltt 4 2026/12/17 18:45:31;
+  binding state free;
+  hardware ethernet 08:00:27:4b:61:ae;
+}
+server-duid "\000\001\000\0012\266\347\316\010\000')<w";
+
+lease 10.0.10.100 {
+  starts 6 2026/12/19 23:33:24;
+  ends 6 2026/12/19 23:43:24;
+  cltt 6 2026/12/19 23:33:24;
+  binding state active;
+  next binding state free;
+  rewind binding state free;
+  hardware ethernet 08:00:27:4b:61:ae;
+  uid "\377\3424?>\000\002\000\000\253\021\244\3418\007\310B\023\015";
+  client-hostname "client-dhcp";
+}
+
+STDERR:
+bash: line 1: 1234: command not found

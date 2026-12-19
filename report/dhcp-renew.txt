@@ -1,0 +1,27 @@
+Copyright 2004-2022 Internet Systems Consortium.
+All rights reserved.
+For info, please visit https://www.isc.org/software/dhcp/
+
+Listening on LPF/enp0s3/08:00:27:4b:61:ae
+Sending on   LPF/enp0s3/08:00:27:4b:61:ae
+Sending on   Socket/fallback
+xid: warning: no netdev with useable HWADDR found for seed's uniqueness enforcement
+xid: rand init seed (0x6b5815c3) built using gethostid
+DHCPDISCOVER on enp0s3 to 255.255.255.255 port 67 interval 3 (xid=0xa04b5b35)
+DHCPOFFER of 10.0.10.101 from 10.0.10.1
+DHCPREQUEST for 10.0.10.101 on enp0s3 to 255.255.255.255 port 67 (xid=0x355b4ba0)
+DHCPACK of 10.0.10.101 from 10.0.10.1 (xid=0xa04b5b35)
+Setting LLMNR support level "yes" for "2", but the global support level is "no".
+bound to 10.0.10.101 -- renewal in 275 seconds.
+=== ping ===
+PING 10.0.20.10 (10.0.20.10) 56(84) bytes of data.
+64 bytes from 10.0.20.10: icmp_seq=1 ttl=63 time=3.29 ms
+64 bytes from 10.0.20.10: icmp_seq=2 ttl=63 time=2.10 ms
+64 bytes from 10.0.20.10: icmp_seq=3 ttl=63 time=1.49 ms
+
+--- 10.0.20.10 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 1.490/2.294/3.290/0.747 ms
+
+STDERR:
+bash: line 1: 1234: command not found

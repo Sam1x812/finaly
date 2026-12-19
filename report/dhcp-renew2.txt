@@ -1,0 +1,13 @@
+Sending on   LPF/enp0s3/08:00:27:4b:61:ae
+Sending on   Socket/fallback
+xid: warning: no netdev with useable HWADDR found for seed's uniqueness enforcement
+xid: rand init seed (0x6b5815dc) built using gethostid
+DHCPDISCOVER on enp0s3 to 255.255.255.255 port 67 interval 3 (xid=0x517b8831)
+DHCPOFFER of 10.0.10.101 from 10.0.10.1
+DHCPREQUEST for 10.0.10.101 on enp0s3 to 255.255.255.255 port 67 (xid=0x31887b51)
+DHCPACK of 10.0.10.101 from 10.0.10.1 (xid=0x517b8831)
+Setting LLMNR support level "yes" for "2", but the global support level is "no".
+bound to 10.0.10.101 -- renewal in 249 seconds.
+
+STDERR:
+bash: line 1: 1234: command not found
